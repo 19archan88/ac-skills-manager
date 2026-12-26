@@ -1,0 +1,748 @@
+{
+  "schema": "ac.skills.recommendations/1",
+  "status": "final",
+  "groups": [
+    {
+      "id": "meta",
+      "title": "10大新手必备元技能（集）",
+      "capacity": 10
+    },
+    {
+      "id": "official",
+      "title": "10大新手必备官方技能（集）",
+      "capacity": 10
+    },
+    {
+      "id": "curated",
+      "title": "10大新手必备精选技能（集）",
+      "capacity": 10
+    },
+    {
+      "id": "advanced",
+      "title": "10大新手必备进阶技能（集）",
+      "capacity": 10
+    }
+  ],
+  "items": [
+    {
+      "name": "skills-security-check",
+      "repository": "infometa/workbuddyskills",
+      "path": "skills/skills-security-check",
+      "ref": "main",
+      "url": "https://github.com/infometa/workbuddyskills/tree/main/skills/skills-security-check",
+      "install_command": "npx skills add infometa/workbuddyskills --skill skills-security-check -g",
+      "groups": [
+        "meta"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "技能安全检查",
+      "summary": "检查技能文件中的可疑指令和风险线索",
+      "purpose": "检查技能文件中的可疑指令和风险线索",
+      "icon": "badge-check",
+      "install_scope": "建议全局级"
+    },
+    {
+      "name": "find-skills",
+      "repository": "vercel-labs/skills",
+      "path": "skills/find-skills",
+      "ref": "main",
+      "url": "https://github.com/vercel-labs/skills/tree/main/skills/find-skills",
+      "install_command": "npx skills add vercel-labs/skills --skill find-skills",
+      "groups": [
+        "meta"
+      ],
+      "publisher": "github.com",
+      "evidence": "已核对上游公开技能入口与仓库；安装指令未执行",
+      "label": "技能查找",
+      "summary": "按任务搜索技能并比较候选来源",
+      "purpose": "按任务搜索技能并比较候选来源",
+      "icon": "search",
+      "install_scope": "建议全局级"
+    },
+    {
+      "name": "skill-creator",
+      "repository": "anthropics/skills",
+      "path": "skills/skill-creator",
+      "ref": "main",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+      "install_command": "npx skills add anthropics/skills --skill skill-creator -g -y",
+      "groups": [
+        "meta"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "技能创建",
+      "summary": "编写、测试和迭代可复用的技能",
+      "purpose": "编写、测试和迭代可复用的技能",
+      "icon": "wand-sparkles",
+      "install_scope": "建议全局级"
+    },
+    {
+      "name": "self-improving-agent",
+      "repository": "pskoett/pskoett-ai-skills",
+      "path": "skills/self-improvement",
+      "ref": "main",
+      "url": "https://github.com/pskoett/pskoett-ai-skills/tree/main/skills/self-improvement",
+      "install_command": "npx skills add pskoett/pskoett-ai-skills --skill self-improvement -g",
+      "groups": [
+        "meta"
+      ],
+      "publisher": "github.com",
+      "evidence": "上游 SKILL.md 声明的安装名为 self-improvement",
+      "label": "自我改进",
+      "summary": "记录纠错与经验，整理可复用改进",
+      "purpose": "记录纠错与经验，整理可复用改进",
+      "icon": "wand-sparkles",
+      "install_scope": "按需选择"
+    },
+    {
+      "name": "web-access",
+      "repository": "eze-is/web-access",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/eze-is/web-access",
+      "install_command": "npx skills add eze-is/web-access -g",
+      "groups": [
+        "meta"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "网页访问",
+      "summary": "为 Agent 提供网页访问与内容读取入口",
+      "purpose": "为 Agent 提供网页访问与内容读取入口",
+      "icon": "globe",
+      "install_scope": "按需选择"
+    },
+    {
+      "name": "agent-browser",
+      "repository": "vercel-labs/agent-browser",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/vercel-labs/agent-browser",
+      "install_command": "npm install -g agent-browser\nagent-browser install           # download Chrome for Testing (first time only)",
+      "groups": [
+        "meta"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "浏览器自动化",
+      "summary": "在浏览器中导航、查找和操作页面",
+      "purpose": "在浏览器中导航、查找和操作页面",
+      "icon": "mouse-pointer-2",
+      "install_scope": "建议全局级"
+    },
+    {
+      "name": "summarize",
+      "repository": "steipete/summarize",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/steipete/summarize",
+      "install_command": "npm install --global @steipete/summarize",
+      "groups": [
+        "meta"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "内容摘要",
+      "summary": "提炼网页、文件和媒体中的要点",
+      "purpose": "提炼网页、文件和媒体中的要点",
+      "icon": "file-text",
+      "install_scope": "建议全局级"
+    },
+    {
+      "name": "anthropics/skills",
+      "repository": "anthropics/skills",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/anthropics/skills",
+      "install_command": "列出仓库中可选技能的序号、名称和用途，等我选择后，仅将选中的技能安装到用户级。",
+      "groups": [
+        "meta"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "Anthropic 技能集",
+      "summary": "浏览并按需选择 Anthropic 的示例技能",
+      "purpose": "浏览并按需选择 Anthropic 的示例技能",
+      "icon": "package",
+      "install_scope": "按需选择"
+    },
+    {
+      "name": "ac-paoding-skill",
+      "repository": "19archan88/ac-paoding-skill",
+      "path": "",
+      "ref": "main",
+      "url": "https://github.com/19archan88/ac-paoding-skill",
+      "install_command": "npx skills add 19archan88/ac-paoding-skill --skill ac-paoding-skill -g",
+      "groups": [
+        "meta"
+      ],
+      "publisher": "github.com",
+      "evidence": "已核对上游公开技能入口与仓库；安装指令未执行",
+      "label": "庖丁·拆Skill",
+      "summary": "分析技能的机制、依据与可迁移做法",
+      "purpose": "分析技能的机制、依据与可迁移做法",
+      "icon": "file-scan",
+      "install_scope": "建议全局级"
+    },
+    {
+      "name": "ac-skills-manager",
+      "repository": "19archan88/ac-skills-manager",
+      "path": "",
+      "ref": "v1.19.1",
+      "url": "https://github.com/19archan88/ac-skills-manager",
+      "install_command": "从 https://github.com/19archan88/ac-skills-manager 的 v1.19.1 标签安装仓库根目录技能 ac-skills-manager，已有同源版本时先核对并复用。",
+      "groups": [
+        "meta"
+      ],
+      "publisher": "github.com",
+      "evidence": "作者发布仓库",
+      "label": "技能小管家",
+      "summary": "盘点技能、整理用途与关系并跟踪管理建议",
+      "purpose": "盘点技能、整理用途与关系并跟踪管理建议",
+      "icon": "book-open",
+      "install_scope": "全局级"
+    },
+    {
+      "name": "百度网盘",
+      "repository": "baidu-netdisk/bdpan-storage",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/baidu-netdisk/bdpan-storage",
+      "install_command": "npx skills add https://github.com/baidu-netdisk/bdpan-storage/skills --skill baidu-drive",
+      "groups": [
+        "official"
+      ],
+      "publisher": "github.com",
+      "evidence": "保留官方 README 命令；其参数是给 Skills CLI 的来源串，普通浏览器访问返回 404，未实装。",
+      "label": "网盘管理",
+      "summary": "搜索和管理百度网盘中的文件",
+      "purpose": "搜索和管理百度网盘中的文件",
+      "icon": "layers",
+      "install_scope": "按需选择"
+    },
+    {
+      "name": "高德地图",
+      "repository": "AMap-Web/amap-map-agent-skills",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/AMap-Web/amap-map-agent-skills",
+      "install_command": "npx skills add AMap-Web/amap-map-agent-skills",
+      "groups": [
+        "official"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "地图服务",
+      "summary": "查询地点、地址与出行路线",
+      "purpose": "查询地点、地址与出行路线",
+      "icon": "compass",
+      "install_scope": "按需选择"
+    },
+    {
+      "name": "QQ邮箱",
+      "repository": "Tencent/AgentlyMail",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/Tencent/AgentlyMail",
+      "install_command": "npx skills add Tencent/AgentlyMail -g",
+      "groups": [
+        "official"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "邮件处理",
+      "summary": "在授权范围内查询和处理 QQ 邮件",
+      "purpose": "在授权范围内查询和处理 QQ 邮件",
+      "icon": "file-text",
+      "install_scope": "按需选择"
+    },
+    {
+      "name": "腾讯会议",
+      "repository": "TencentCloud/tencentmeeting-cli",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/TencentCloud/tencentmeeting-cli",
+      "install_command": "npm install -g @tencentcloud/tmeet\nnpx skills add TencentCloud/tencentmeeting-cli -g",
+      "groups": [
+        "official"
+      ],
+      "publisher": "github.com",
+      "evidence": "官方 README 分两步安装 CLI 和技能",
+      "label": "在线会议",
+      "summary": "通过命令行使用腾讯会议相关能力",
+      "purpose": "通过命令行使用腾讯会议相关能力",
+      "icon": "users-round",
+      "install_scope": "建议全局级"
+    },
+    {
+      "name": "腾讯ima",
+      "repository": "",
+      "path": "",
+      "ref": "",
+      "url": "https://ima.qq.com/agent-interface",
+      "install_command": "下载并安装 https://app-dl.ima.qq.com/skills/ima-skills-1.1.10.zip。需要 API Key 时，引导我到 https://ima.qq.com/agent-interface 获取。",
+      "groups": [
+        "official"
+      ],
+      "publisher": "ima.qq.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "知识库助手",
+      "summary": "在授权范围内访问 ima 知识库",
+      "purpose": "在授权范围内访问 ima 知识库",
+      "icon": "book-open",
+      "install_scope": "按需选择"
+    },
+    {
+      "name": "微信读书",
+      "repository": "Tencent/WeChatReading",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/Tencent/WeChatReading",
+      "install_command": "npx skills add Tencent/WeChatReading -g",
+      "groups": [
+        "official"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "读书助手",
+      "summary": "查询微信读书的书籍和阅读信息",
+      "purpose": "查询微信读书的书籍和阅读信息",
+      "icon": "book-open",
+      "install_scope": "按需选择"
+    },
+    {
+      "name": "飞书",
+      "repository": "larksuite/cli",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/larksuite/cli",
+      "install_command": "npx @larksuite/cli@latest install",
+      "groups": [
+        "official"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "飞书协作",
+      "summary": "通过 CLI 使用授权范围内的飞书服务",
+      "purpose": "通过 CLI 使用授权范围内的飞书服务",
+      "icon": "users-round",
+      "install_scope": "按需选择"
+    },
+    {
+      "name": "得到大脑（Get笔记）",
+      "repository": "iswalle/getnote-cli",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/iswalle/getnote-cli",
+      "install_command": "npm install -g @getnote/cli@latest && getnote setup\n引导我完成账号授权。运行 getnote doctor -o json 检查安装、登录和 API 连通性。",
+      "groups": [
+        "official"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "笔记检索",
+      "summary": "连接得到大脑并查询个人笔记",
+      "purpose": "连接得到大脑并查询个人笔记",
+      "icon": "book-open",
+      "install_scope": "按需选择"
+    },
+    {
+      "name": "Obsidian",
+      "repository": "kepano/obsidian-skills",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/kepano/obsidian-skills",
+      "install_command": "npx skills add https://github.com/kepano/obsidian-skills",
+      "groups": [
+        "official"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "笔记库工具",
+      "summary": "辅助处理 Obsidian 笔记和相关格式",
+      "purpose": "辅助处理 Obsidian 笔记和相关格式",
+      "icon": "file-text",
+      "install_scope": "按需选择"
+    },
+    {
+      "name": "GitHub",
+      "repository": "cli/cli",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/cli/cli",
+      "install_command": "gh skill install cli/cli gh --scope user",
+      "groups": [
+        "official"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "GitHub 命令助手",
+      "summary": "通过 GitHub CLI 处理仓库与协作任务",
+      "purpose": "通过 GitHub CLI 处理仓库与协作任务",
+      "icon": "waypoints",
+      "install_scope": "建议全局级"
+    },
+    {
+      "name": "ppt-master",
+      "repository": "hugohe3/ppt-master",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/hugohe3/ppt-master",
+      "install_command": "npx skills add hugohe3/ppt-master",
+      "groups": [
+        "curated"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "演示文稿制作",
+      "summary": "从资料或提纲构建演示文稿",
+      "purpose": "从资料或提纲构建演示文稿",
+      "icon": "presentation",
+      "install_scope": "按需选择"
+    },
+    {
+      "name": "Humanizer-zh",
+      "repository": "op7418/Humanizer-zh",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/op7418/Humanizer-zh",
+      "install_command": "npx skills add https://github.com/op7418/Humanizer-zh.git",
+      "groups": [
+        "curated"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "中文润色",
+      "summary": "调整中文表达并减少模板化措辞",
+      "purpose": "调整中文表达并减少模板化措辞",
+      "icon": "pencil",
+      "install_scope": "按需选择"
+    },
+    {
+      "name": "guizang-ppt-skill",
+      "repository": "op7418/guizang-ppt-skill",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/op7418/guizang-ppt-skill",
+      "install_command": "npx skills add https://github.com/op7418/guizang-ppt-skill --skill guizang-ppt-skill",
+      "groups": [
+        "curated"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "幻灯片设计",
+      "summary": "设计和生成演示文稿页面",
+      "purpose": "设计和生成演示文稿页面",
+      "icon": "presentation",
+      "install_scope": "建议项目级"
+    },
+    {
+      "name": "guizang-social-card-skill",
+      "repository": "op7418/guizang-social-card-skill",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/op7418/guizang-social-card-skill",
+      "install_command": "npx skills add https://github.com/op7418/guizang-social-card-skill --skill guizang-social-card-skill",
+      "groups": [
+        "curated"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "社交卡片设计",
+      "summary": "将主题和要点排成可发布的视觉卡片",
+      "purpose": "将主题和要点排成可发布的视觉卡片",
+      "icon": "image",
+      "install_scope": "建议项目级"
+    },
+    {
+      "name": "ljg-skills",
+      "repository": "lijigang/ljg-skills",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/lijigang/ljg-skills",
+      "install_command": "列出仓库中可选技能的序号、名称和用途，等我选择后，仅将选中的技能安装到用户级。",
+      "groups": [
+        "curated"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "李继刚技能集",
+      "summary": "浏览并选用写作与思考类技能",
+      "purpose": "浏览并选用写作与思考类技能",
+      "icon": "package",
+      "install_scope": "按需选择"
+    },
+    {
+      "name": "se7en-skills",
+      "repository": "yiliqi78/se7en-skills",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/yiliqi78/se7en-skills",
+      "install_command": "列出仓库中可选技能的序号、名称和用途，等我选择后，仅将选中的技能安装到用户级。",
+      "groups": [
+        "curated"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "Se7en 技能集",
+      "summary": "查看仓库说明并选择适合当前任务的技能",
+      "purpose": "查看仓库说明并选择适合当前任务的技能",
+      "icon": "package",
+      "install_scope": "按需选择"
+    },
+    {
+      "name": "suyuan-skill",
+      "repository": "suyuan2022/suyuan-skill",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/suyuan2022/suyuan-skill",
+      "install_command": "列出仓库中可选技能的序号、名称和用途，等我选择后，仅将选中的技能安装到用户级。",
+      "groups": [
+        "curated"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "溯源技能",
+      "summary": "围绕线索追查信息来源与依据",
+      "purpose": "围绕线索追查信息来源与依据",
+      "icon": "search",
+      "install_scope": "按需选择"
+    },
+    {
+      "name": "baoyu-skills",
+      "repository": "JimLiu/baoyu-skills",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/JimLiu/baoyu-skills",
+      "install_command": "列出仓库中可选技能的序号、名称和用途，等我选择后，仅将选中的技能安装到用户级。",
+      "groups": [
+        "curated"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "宝玉技能集",
+      "summary": "辅助写作、图像处理和内容发布",
+      "purpose": "辅助写作、图像处理和内容发布",
+      "icon": "package",
+      "install_scope": "按需选择"
+    },
+    {
+      "name": "khazix-skills",
+      "repository": "KKKKhazix/khazix-skills",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/KKKKhazix/khazix-skills",
+      "install_command": "列出仓库中可选技能的序号、名称和用途，等我选择后，仅将选中的技能安装到用户级。",
+      "groups": [
+        "curated"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "卡兹克技能集",
+      "summary": "浏览并选用仓库中的创作与工作流技能",
+      "purpose": "浏览并选用仓库中的创作与工作流技能",
+      "icon": "package",
+      "install_scope": "按需选择"
+    },
+    {
+      "name": "yunshu_skillshub",
+      "repository": "yunshu0909/yunshu_skillshub",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/yunshu0909/yunshu_skillshub",
+      "install_command": "列出仓库中可选技能的序号、名称和用途，等我选择后，仅将选中的技能安装到用户级。",
+      "groups": [
+        "curated"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "云舒技能库",
+      "summary": "按用途浏览并挑选仓库中的技能",
+      "purpose": "按用途浏览并挑选仓库中的技能",
+      "icon": "package",
+      "install_scope": "按需选择"
+    },
+    {
+      "name": "rea",
+      "repository": "morluto/rea",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/morluto/rea",
+      "install_command": "npx rea-agents setup",
+      "groups": [
+        "advanced"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "REA 工作流",
+      "summary": "配置 REA 提供的 Agent 工作流",
+      "purpose": "配置 REA 提供的 Agent 工作流",
+      "icon": "waypoints",
+      "install_scope": "按需选择"
+    },
+    {
+      "name": "grill-me",
+      "repository": "mattpocock/skills",
+      "path": "skills/productivity/grill-me",
+      "ref": "main",
+      "url": "https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me",
+      "install_command": "npx skills add https://github.com/mattpocock/skills --skill grill-me",
+      "groups": [
+        "advanced"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "追问与推敲",
+      "summary": "围绕计划逐项追问，澄清关键决策",
+      "purpose": "围绕计划逐项追问，澄清关键决策",
+      "icon": "scan-eye",
+      "install_scope": "建议项目级"
+    },
+    {
+      "name": "superpowers",
+      "repository": "obra/superpowers",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/obra/superpowers",
+      "install_command": "列出仓库中可选技能的序号、名称和用途，等我选择后，仅将选中的技能安装到用户级。",
+      "groups": [
+        "advanced"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "工程实践流程",
+      "summary": "用结构化步骤推进设计、实现与验证",
+      "purpose": "用结构化步骤推进设计、实现与验证",
+      "icon": "blocks",
+      "install_scope": "按需选择"
+    },
+    {
+      "name": "mattpocock/skills",
+      "repository": "mattpocock/skills",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/mattpocock/skills",
+      "install_command": "列出仓库中可选技能的序号、名称和用途，等我选择后，仅将选中的技能安装到用户级。",
+      "groups": [
+        "advanced"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "Matt Pocock 技能集",
+      "summary": "挑选适合编程、产品和协作的技能",
+      "purpose": "挑选适合编程、产品和协作的技能",
+      "icon": "package",
+      "install_scope": "按需选择"
+    },
+    {
+      "name": "frontend-design",
+      "repository": "anthropics/skills",
+      "path": "skills/frontend-design",
+      "ref": "main",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+      "install_command": "npx skills add anthropics/skills --skill frontend-design",
+      "groups": [
+        "advanced"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "前端设计",
+      "summary": "设计并实现有明确视觉风格的前端界面",
+      "purpose": "设计并实现有明确视觉风格的前端界面",
+      "icon": "panels-top-left",
+      "install_scope": "建议项目级"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "install_command": "npx skills add nextlevelbuilder/ui-ux-pro-max-skill",
+      "groups": [
+        "advanced"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "界面与体验设计",
+      "summary": "为界面规划布局、组件和视觉样式",
+      "purpose": "为界面规划布局、组件和视觉样式",
+      "icon": "brush",
+      "install_scope": "建议项目级"
+    },
+    {
+      "name": "AIHOT",
+      "repository": "KKKKhazix/AIHOT",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/KKKKhazix/AIHOT",
+      "install_command": "按 https://aihot.news/aihot-skill/README.md 安装。安装器支持时追加原文 actor 参数：--actor 5fc68aa4-99a4-4403-ba25-15e48cd5ed72。安装后检查 https://aihot.news/api/v1/agent/latest 的连通性。",
+      "groups": [
+        "advanced"
+      ],
+      "publisher": "github.com",
+      "evidence": "安装说明可读；服务接口直接请求返回 406，安装后的连通性待核。",
+      "label": "AI 热点",
+      "summary": "获取 AIHOT 提供的热点资讯",
+      "purpose": "获取 AIHOT 提供的热点资讯",
+      "icon": "globe",
+      "install_scope": "按需选择"
+    },
+    {
+      "name": "cangjie-skill",
+      "repository": "kangarooking/cangjie-skill",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/kangarooking/cangjie-skill",
+      "install_command": "npx skills add kangarooking/cangjie-skill",
+      "groups": [
+        "advanced"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "仓颉创作",
+      "summary": "辅助中文内容构思与表达",
+      "purpose": "辅助中文内容构思与表达",
+      "icon": "pencil",
+      "install_scope": "按需选择"
+    },
+    {
+      "name": "huashu-design",
+      "repository": "alchaincyf/huashu-design",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/alchaincyf/huashu-design",
+      "install_command": "npx skills add alchaincyf/huashu-design",
+      "groups": [
+        "advanced"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "花叔设计",
+      "summary": "辅助视觉构思与版面设计",
+      "purpose": "辅助视觉构思与版面设计",
+      "icon": "brush",
+      "install_scope": "建议项目级"
+    },
+    {
+      "name": "ian-xiaohei-illustrations",
+      "repository": "helloianneo/ian-xiaohei-illustrations",
+      "path": "",
+      "ref": "",
+      "url": "https://github.com/helloianneo/ian-xiaohei-illustrations",
+      "install_command": "npx skills add helloianneo/ian-xiaohei-illustrations -g",
+      "groups": [
+        "advanced"
+      ],
+      "publisher": "github.com",
+      "evidence": "用户提供的《新手必备技能》",
+      "label": "小黑插画",
+      "summary": "用指定插画风格表达主题和场景",
+      "purpose": "用指定插画风格表达主题和场景",
+      "icon": "image",
+      "install_scope": "按需选择"
+    }
+  ]
+}

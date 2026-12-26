@@ -1,0 +1,4 @@
+interface:
+  display_name: "ac-skills-manager"
+  short_description: "技能小管家：首次设置、按需盘点、关系管理与四格式报告"
+  default_prompt: "请使用 $ac-skills-manager 沿用已有档案，补齐首次必答设置，再按当前宿主能力展示技能管理页面，给出逐项与组合建议，由我选择管理动作和报告导出。"

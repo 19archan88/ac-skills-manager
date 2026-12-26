@@ -1,0 +1,99 @@
+{
+  "schema": "ac.skills.companion/1",
+  "name": "ac-paoding-skill",
+  "bundled_version": "0.3.13",
+  "framework": "2.1",
+  "install_layout": "sibling",
+  "default_mode": "flying",
+  "default_format": "text",
+  "files": [
+    {
+      "path": "agents/openai.yaml",
+      "sha256": "688103feab0d017880136c6fb8c4141d7405e79ffbea88687c9f08b9414457a2"
+    },
+    {
+      "path": "assets/fonts/SongMedium.woff2",
+      "sha256": "6519324eb185804bc44fe92bce70328ea36bfa772cfefae121a5a1017e054ed8"
+    },
+    {
+      "path": "assets/fonts/SongRegular.woff2",
+      "sha256": "042cc54e637307640531aa50be9ecf9a6566161edcf7561ea7246ce1e694385d"
+    },
+    {
+      "path": "assets/fonts/SourceHan-LICENSE",
+      "sha256": "9ff5bb567e1b92c801fc1069e5fbf992ff8efccacb9db94e5959a5b3ba9bb903"
+    },
+    {
+      "path": "assets/report.css",
+      "sha256": "100ab9086a557d0909f28bb349f3d3beb3221495ad2ee55361ac469875f77b3e"
+    },
+    {
+      "path": "assets/report.js",
+      "sha256": "232e8f0cf79ac73683d64c2c6152de9c5feed05125317c67a84d9b6bacf3499a"
+    },
+    {
+      "path": "references/01-foundation.md",
+      "sha256": "69687452b08c26da34acb0754d816792c264a0ffbb4e7bce6737b767bacd4786"
+    },
+    {
+      "path": "references/02-volumes.md",
+      "sha256": "b69e3e155bd527e78095af6b930492c1d62dc38e88fc580c26f49f0ea88057d8"
+    },
+    {
+      "path": "references/03-workflow.md",
+      "sha256": "6923645d087bfec53369e82d0240554734cfe1022bde421858cda77e8cb168b2"
+    },
+    {
+      "path": "references/04-delivery.md",
+      "sha256": "53ceebe4b6b1dd4cf3157bce521c5f16694e98eebe226092b6d5573e3f302269"
+    },
+    {
+      "path": "references/comparator-selection.md",
+      "sha256": "4bcbd4627441bc8ca6a705eae83eee3f397a2ea0face15e9becd9b6102026cc5"
+    },
+    {
+      "path": "references/conversation-design.md",
+      "sha256": "69a8cd5437805afa9e07a05901d7236a39abcc5c7ecc42120ecdde50f39a28a2"
+    },
+    {
+      "path": "references/flying-mode.md",
+      "sha256": "2dfe37510988ccea4b79aa631a454f890f6ee74dd677a445969d74c423d5e2fe"
+    },
+    {
+      "path": "references/intake-and-interaction.md",
+      "sha256": "43eba710e06b38f146c45927cc10204fee435207fa3dab9e965b3baaccf62d67"
+    },
+    {
+      "path": "references/output-contract.md",
+      "sha256": "3bc26504f62349f14ac1113c0c35bc2991f0077c739a0f94fd2fe66694dbbe89"
+    },
+    {
+      "path": "references/source-manifest.json",
+      "sha256": "600b528f33ab0375751a36f70a09d3cfb887ac181c6420bd65409af7d267d1b3"
+    },
+    {
+      "path": "references/visual-design.md",
+      "sha256": "06651f8bd36f5b54eb6921d4be4bbecd91c6cec69a6c95b8b5d3ad9a3179a54c"
+    },
+    {
+      "path": "scripts/export-png.cjs",
+      "sha256": "53b197692448142932297a8460e3514d0f4970a5e28bf6269774ef10b6de088d"
+    },
+    {
+      "path": "scripts/render-report.cjs",
+      "sha256": "ee561fe692b1a7fa257801974a9d05cf8f25a10602385dc8e5b3d3330078bae5"
+    },
+    {
+      "path": "scripts/vendor/marked-LICENSE.txt",
+      "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+    },
+    {
+      "path": "scripts/vendor/marked.cjs",
+      "sha256": "0db7abc826b5ac76f6ed11951ae34074ba50438ce6ea8d52889203779e5cbbad"
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "62ea30f5b333638e5e91de959fd30213d3aedc903b84063b7e1a534ce89af416"
+    }
+  ]
+}

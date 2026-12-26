@@ -1,0 +1,9 @@
+.ac-skills-manager/
+.ac-skills-manager-local/
+scope.json
+*.zip
+*.log
+.env*
+node_modules/
+检测报告/
+dashboard-*.html
