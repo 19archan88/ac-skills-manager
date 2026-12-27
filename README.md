@@ -10,16 +10,34 @@
 
 ## 在 Codex 中安装
 
-下载上面的安装包，解压后把整个 `ac-skills-manager` 文件夹放到 Codex 技能目录。默认位置为 `~/.codex/skills/ac-skills-manager/SKILL.md`。如使用自定义 CODEX_HOME，请改用对应的 skills 目录。安装前检查同名目录，保留已有修改。也可在 Windows PowerShell 中用 Git 安装固定版本。
+下载上面的安装包，解压后保留完整的 `ac-skills-manager` 文件夹。按照 [Codex 官方技能目录说明](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)，首次安装可选择以下一种位置：
+
+- **个人安装（跨项目使用）：** `~/.agents/skills/ac-skills-manager/SKILL.md`
+- **项目安装（仅在该项目使用）：** `<仓库根目录>/.agents/skills/ac-skills-manager/SKILL.md`
+
+确认 `SKILL.md` 直接位于技能文件夹内，其他配套文件和目录也一并保留。旧目录 `~/.codex/skills/`（或自定义 `CODEX_HOME` 下的 `skills/`）中已有同名技能且可以正常调用时，无需迁移或重复安装。安装前检查个人及项目范围内的同名目录，备份并保留已有修改。
+
+Windows 用户也可在 PowerShell 中通过 Git 首次安装固定版本（个人安装）：
 
 ```powershell
+$skillsRoot = Join-Path $HOME '.agents/skills'
+$target = Join-Path $skillsRoot 'ac-skills-manager'
 $codexRoot = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
-git clone --branch v1.19.1 --depth 1 https://github.com/19archan88/ac-skills-manager.git (Join-Path $codexRoot 'skills/ac-skills-manager')
+$legacyTarget = Join-Path $codexRoot 'skills/ac-skills-manager'
+
+if ((Test-Path -LiteralPath $target) -or (Test-Path -LiteralPath $legacyTarget)) {
+    Write-Warning '发现同名技能目录，请先核对现有安装和本地修改，勿重复安装。'
+} else {
+    New-Item -ItemType Directory -Force -Path $skillsRoot | Out-Null
+    git clone --branch v1.19.1 --depth 1 https://github.com/19archan88/ac-skills-manager.git $target
+}
 ```
 
-重新打开 Codex 会话，输入
+重新打开 Codex 会话，先确认技能列表中可找到 `ac-skills-manager`，再输入
 
 > 请使用 $ac-skills-manager 盘点当前项目与全局技能，展示完整管理页。先只读检查，列出需要我确认的项目。
+
+如果暂未发现该技能，可核对目录层级和同名安装，再重启 Codex 后检查。磁盘上存在技能文件不代表当前会话已能调用。
 
 第一次使用时确认自建技能和候选技能的识别方式。分类、关系和使用记录随已核实的证据逐步完善。若看不到管理页，可要求生成离线 HTML。
 
