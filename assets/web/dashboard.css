@@ -431,3 +431,8 @@
 @media(max-width:600px){#skill-family .footer-baseline{grid-template-columns:minmax(0,1fr);gap:14px}#skill-family .footer-baseline .signature{grid-column:1;grid-row:1}#skill-family .footer-baseline .back-to-top{grid-column:1;grid-row:2;justify-self:end}#skill-family .recommendation-group-heading h4{font-size:18px;letter-spacing:0}#skill-family .recommendation-group-heading>button{margin-left:auto}}
 @media(max-width:500px){#skill-family .graph-stage .network{height:360px}#skill-family .graph-controls{gap:8px}#skill-family .graph-controls>button,#skill-family .graph-controls>[data-scale]{font-size:11px;line-height:1.5;min-height:45px;padding:5px 3px}#skill-family .graph-legend{gap:12px}#skill-family .recommendation-group-heading h4{font-size:17px;padding:7px 9px}#skill-family .graph-options{flex-wrap:wrap}}
 @media(max-width:320px){#skill-family .recommendation-group-heading h4{font-size:16px}#skill-family .sectionhead h3{font-size:21px}}
+
+#skill-family .availability.pending.critical{color:#d13d34}
+#skill-family .availability.pending.critical:before{background:currentColor}
+#skill-family .availability.pending.warning:before{background:var(--orange)}
+#skill-family .availability.pending.notice:before{background:#d4a325}

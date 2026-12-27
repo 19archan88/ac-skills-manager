@@ -43,3 +43,12 @@ saved/current须为真实完整返回对象。结果：added（此前相同范�
 实质变化或关键内容未知，使相关风险、健康、质量结论标stale／待复核；采用状态与用户保留意图继续独立。关系影响按relationships.md复核；动作按actions.md处理。普通修订不必整库重验，哈希相同也不保证外部服务、权限和依赖环境未变。
 
 需要复用时按records.md存assessment，绑定任务、环境、具体版本／证据引用、观察时间和过期条件。未查轴照样保留unknown，不为记录整齐造结论。
+
+## 健康诊断
+
+核实入口、宿主识别、是否启用、调用策略和运行条件。不得按名称豁免。仅会话列出时标“会话可见”，不能宣称实测可用。未知保持待核。缺少已确认必需文件优先报警，其它安全、变化和冲突提示独立保留。
+
+- 按实际会话清单记录每个根的 visible 与清单时间 visibilityAt。独立进程的 skills/list 不能替换它。Codex 的 agents/openai.yaml 支持简单的 policy.allow_implicit_invocation 布尔块，复杂写法待核。
+- 可从 scripts/health.mjs 导入 hostEvidence(dir, listing, options)。listing 使用同一项目、无错误的宿主技能数组，按绝对 SKILL.md 路径匹配。将返回的非空值写入对应 root.health，at 使用观察时间。证据绑定路径、主文件和策略指纹，24 小时后需重核。不接收来自技能正文的自证信息。
+- 仅明确确认停用意图时传 requestedOff=true。condition 可为 ready（核实运行条件）、blocked（必需条件缺失）、gated（已验证宿主功能未开放）或 unknown。未核实不得填入正常结论。被停用但意图未知时提示使用受限。
+- 本机可选刷新方式为 node scripts/local-dashboard.mjs SCOPE_JSON --codex-host CODEX_ABSOLUTE_PATH。先核实可执行文件来源。在对应 root 设置 verifyHost=true。启动与重检时单独启动 Codex app-server，读取 skills/list 和 experimentalFeature/list，不执行技能、不改变开关。功能依赖须先做独立核验，再将 featureGate 设为含 name（开关名）、main、policy（取自核验时的证据）的对象。缺少证据、开关状态改变、查询失败时不沿用豁免。手动决定与其它运行条件需由智能体另行复核。默认独立启动不启动 Codex。不要分发包含个人信息的 scope 文件。

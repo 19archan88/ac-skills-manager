@@ -41,7 +41,7 @@ export function scanDashboard(config,previous=config.previous){
  inspectSkills(view,roots,records,{previous,examples:config.examples,required:config.required,
   coverage:config.coverage,visibilityAt:config.visibilityAt,gaps});
  if(view.skills.length&&!view.checkup.entries)throw Error('EMPTY_SCAN');
- view.archive={skill_version:'1.19.3',inventory_verified_at:view.checkup.at};
+ view.archive={skill_version:'1.20.0',inventory_verified_at:view.checkup.at};
  const allowed=new Set(roots.filter(r=>r.kind==='skill').map(r=>key(r.path)));
  const dirs=new Map();
  for(const s of view.skills){
@@ -75,7 +75,7 @@ function connect(){
  }});
 }
 export async function startLocal(config,{open=explorer,scan=scanDashboard,saveTo,ttl=1800000}={}){
- let current=scan(config),busy=false,origin,timer;
+ let current=await scan(config),busy=false,origin,timer;
  const base='/'+randomBytes(24).toString('hex')+'/';
  const renew=()=>{clearTimeout(timer);timer=setTimeout(()=>server.close(),ttl);timer.unref();};
  const server=http.createServer(async(req,res)=>{
@@ -123,6 +123,11 @@ if(process.argv[1]&&key(process.argv[1])===key(fileURLToPath(import.meta.url))){
  const file=path.resolve(process.argv[2]),config=JSON.parse(fs.readFileSync(file,'utf8'));
  const saveTo=path.join(path.dirname(file),'检测报告');
  if(!fs.existsSync(saveTo))fs.mkdirSync(saveTo);
- const local=await startLocal(config,{saveTo});
+ const executable=process.argv[3]==='--codex-host'?process.argv[4]:null;
+ const scan=executable?async(c,previous)=>{
+  const {refreshHost}=await import('./host-check.mjs');
+  return scanDashboard(await refreshHost(c,executable),previous);
+ }:scanDashboard;
+ const local=await startLocal(config,{saveTo,scan});
  try{await explorer(local.url);}catch(e){local.close();throw e;}
 }

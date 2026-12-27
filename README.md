@@ -2,11 +2,15 @@
 
 把散落在不同目录里的 Agent 技能放到一张管理页上。查找某个技能的安装位置，查看哪些技能用途相近，或在安装一组新技能前检查依赖和冲突。
 
-[下载 v1.19.3 安装包](https://github.com/19archan88/ac-skills-manager/releases/download/v1.19.3/ac-skills-manager-v1.19.3.zip) · [版本记录](CHANGELOG.md) · [视觉规范](docs/visual-system.md) · [隐私与安全](SECURITY.md) · [MIT](LICENSE)
+[下载 v1.20.0 安装包](https://github.com/19archan88/ac-skills-manager/releases/download/v1.20.0/ac-skills-manager-v1.20.0.zip) · [版本记录](CHANGELOG.md) · [视觉规范](docs/visual-system.md) · [隐私与安全](SECURITY.md) · [MIT](LICENSE)
 
 ![独立启动后，技能小管家与两个演示技能的管理页](docs/dashboard.png)
 
 *截图来自全新测试目录。独立启动时只能核实磁盘上的文件，进入智能体会话后才能核对可见性。*
+
+## 健康诊断
+
+在「我的技能」搜索“按需调用”“条件未开放”“待核实”等状态，展开技能查看依据。会话可见仅表示清单列出了它，实际任务仍可能需要工具或授权。磁盘独立启动无法判断当前对话；可在 Codex 内请小管家核对宿主清单并生成带依据的管理页。[核验方式与证据有效期](references/assessment.md#健康诊断)
 
 ## 在 Codex 中安装
 
@@ -29,7 +33,7 @@ if ((Test-Path -LiteralPath $target) -or (Test-Path -LiteralPath $legacyTarget))
     Write-Warning '发现同名技能目录，请先核对现有安装和本地修改，勿重复安装。'
 } else {
     New-Item -ItemType Directory -Force -Path $skillsRoot | Out-Null
-    git clone --branch v1.19.3 --depth 1 https://github.com/19archan88/ac-skills-manager.git $target
+    git clone --branch v1.20.0 --depth 1 https://github.com/19archan88/ac-skills-manager.git $target
 }
 ```
 

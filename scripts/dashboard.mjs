@@ -36,6 +36,7 @@ export function normalizeDashboard(input){
   const result={install_scope:text(s.install_scope,"范围待核",30),id:s.id,name:s.name,label:text(s.label,s.name,100),group:text(s.group,'未归场景',100),cats,candidate:s.candidate===true||s.adoption==='candidate',adoption:['candidate','adopted','conflict'].includes(s.adoption)?s.adoption:'unconfirmed',visible:s.visible===true,visibility_known:typeof s.visible==='boolean',presence:text(s.presence,'unknown',80),use:text(s.use,'用途待补'),action:text(s.action,'观察',80),why:text(s.why,'证据待补，先核对主说明与实际任务。'),next:text(s.next,'在下次相关任务核对适配条件。'),source:text(s.source,'来源待核'),package:text(s.package,null,120),package_version:text(s.package_version,null,80),version:text(s.version,null,80),installed_at:installed,usage_count:usage,icon:s.icon,brand:normalizeBrand(s.brand),subject_id:text(s.subject_id,s.id,12000),instance_id:text(s.instance_id,s.id,12000),record_id:text(s.record_id,s.id,180),management_unit:text(s.management_unit,s.package??s.instance_id??s.id,12000),location:text(s.location),installation_state:text(s.installation_state,'unknown'),pending:list(s.pending),scenes:list(s.scenes),capabilities:list(s.capabilities),assessments:list(s.assessments),intents:list(s.intents),workflow_refs:list(s.workflow_refs),effect_followups:list(s.effect_followups),usage_observation:s.usage_observation??null,actual:s.actual??{},note:text(s.note),evidence_refs:list(s.evidence_refs),source_fingerprint:text(s.source_fingerprint,null,128)};
   result.summary=text(s.summary,'',120);result.keywords=text(s.keywords,'',40);result.provenance=s.provenance?{label:text(s.provenance.label,'来源待核',80),note:text(s.provenance.note,'',120),evidence:text(s.provenance.evidence,'',800)}:null;
   result.source_ref=s.source_ref?{repository:text(s.source_ref.repository),path:text(s.source_ref.path)}:null;result.automatic_cats=list(s.automatic_cats??s.cats).filter(c=>categories.includes(c));result.category_overrides=s.category_overrides??{};result.display_name=text(s.display_name);result.title=text(s.title);
+  if(s.health?.label)result.health={label:text(s.health.label,'待核实',20),reason:text(s.health.reason,'',240),level:text(s.health.level,'notice',12),facts:list(s.health.facts).map(x=>text(x,'',80)),at:s.health.at||null};
   result.visibility_known=s.visibility_known===false?false:typeof s.visible==='boolean';
   result.install_evidence=installed?text(s.install_evidence):null;
   result.usage_complete=usage!==null;result.usage_window_days=usage!==null?30:null;result.usage_evidence=usage!==null?text(s.usage_evidence):null;
@@ -90,7 +91,7 @@ async function main(){
   requireValue(opts['state-parent']&&!opts.input,'CHECKUP_REQUIRES_ARCHIVE');
   const {inspectSkills}=await import('./checkup.mjs');
   inspectSkills(input,read(opts.roots),readState(opts['state-parent']).records);
-  input.archive={...input.archive,skill_version:'1.19.3',inventory_verified_at:input.checkup.at};
+  input.archive={...input.archive,skill_version:'1.20.0',inventory_verified_at:input.checkup.at};
  }
  // Exclusive creation avoids silently replacing a previous report or linked target.
  const output=path.resolve(opts.output);requireValue(fs.statSync(path.dirname(output)).isDirectory(),'OUTPUT_PARENT_REQUIRED');
