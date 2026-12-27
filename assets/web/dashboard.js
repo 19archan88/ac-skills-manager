@@ -213,7 +213,7 @@ function settingsForm(){
 
 qa('[data-show-settings]').forEach(b=>b.onclick=()=>{closeExport();togglePanel('[data-settings-panel]');});qa('[data-close-settings]').forEach(b=>b.onclick=()=>togglePanel('[data-settings-panel]',false));qa('[data-cancel-settings]').forEach(b=>b.onclick=()=>{const cancel=()=>{settingsForm();togglePanel('[data-settings-panel]',false);};if(settingChanges.size+categoryChanges.size)askConfirm('放弃未保存的修改？','只丢弃这次设置草稿，已有规则与分类不变。','放弃修改',cancel);else cancel();});
 qa('[data-top]').forEach(b=>b.onclick=()=>root.scrollIntoView({block:'start',behavior:'smooth'}));
-const archive=payload.archive||{};q('[data-footer-meta]').textContent='v'+(archive.skill_version||'1.19.1')+' · '+(payload.host?.label||'当前Agent')+' · '+payload.counts.skills+'项技能 · 核对 '+dateLabel(archive.inventory_verified_at);settingsForm();
+const archive=payload.archive||{};q('[data-footer-meta]').textContent='v'+(archive.skill_version||'1.19.2')+' · '+(payload.host?.label||'当前Agent')+' · '+payload.counts.skills+'项技能 · 核对 '+dateLabel(archive.inventory_verified_at);settingsForm();
 
 let viewBusy=false,exportUrls=[];
 function closeExport(){q('[data-export-popover]').hidden=true;q('[data-show-export]').setAttribute('aria-expanded','false');}
@@ -414,7 +414,17 @@ function suggestedScope(item){
  if(item.install_scope)return item.install_scope;
  return '按需选择';
 }
+const dashboardTitles={
+ overview:['技能概况','Overview','<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'],
+ status:['状态评估','Status','<path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M6 12h3l2-4 2 8 2-4h3"/>'],
+ advice:['管理建议','Advice','<path d="M9 17c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9Z M9 20h6 M11 23h2 M12 16v-5l-2-2m2 2 2-2"/>']
+};
+function dashboardTitle(key){
+ const [title,en,shape]=dashboardTitles[key];
+ return '<h3 class="board-title" data-heading="'+key+'"><svg aria-hidden="true" viewBox="0 0 24 24">'+shape+'</svg><small aria-hidden="true">'+en+'</small><b>'+title+'</b></h3>';
+}
 function renderCheckup(){
+ q('[data-overview-title]').innerHTML=dashboardTitle('overview');
  const report=payload.checkup;
  const scopes=['全局级','项目级','系统内置','平台托管'];
  for(const s of skills)if(!scopes.includes(s.install_scope))scopes.push(s.install_scope);
@@ -433,7 +443,7 @@ function renderCheckup(){
  q('[data-clear-range]').onclick=()=>{st.range='';jump()};
  q('[data-rescan]').hidden=payload.read_only;
  const scan=q('[data-rescan]');
- scan.textContent='重新检测说明';
+ scan.textContent='↻ 重新检测';
  scan.title='此快照不能重检，请打开本机管理页';
  scan.onclick=async()=>{
   if(scan.disabled)return;
@@ -451,9 +461,9 @@ function renderCheckup(){
   const title=f.title==='会话入口待核'?'有 '+f.items.length+' 个技能未出现在会话里':f.title;
   return '<div class="finding"><b><span aria-hidden="true">'+dot+'</span> '+esc(title)+'</b><small>'+label+'</small><p>'+esc(f.impact||'')+'</p><div class="affected">'+f.items.map(esc).join('、')+'</div></div>';
  });
- right.innerHTML='<div class="health-heading"><h3>状态评估</h3><span>'+(findings.length?findings.length+' 类提醒':'')+'</span></div>'+
+ right.innerHTML='<div class="health-heading">'+dashboardTitle('status')+'<span>'+(findings.length?findings.length+' 类提醒':'')+'</span></div>'+
  (blocks.join('')||'<div class="finding">🟢 本次已检查的范围内，未发现需要处理的问题。</div>')+
- '<h3 class="suggest-title">管理建议</h3>'+
+ dashboardTitle('advice')+
  findings.map((f,i)=>'<div class="suggestion"><span><b>'+esc(f.area)+'</b>　'+esc(f.advice)+'</span>'+(payload.read_only?'':'<button type="button" data-review-finding="'+i+'">复核 ›</button>')+'</div>').join('')+
  '<div class="suggestion startup"><span><b>启动上下文</b>　'+(!report.visible&&!startup?.complete?'尚未取得会话清单，无法判断启动占用。请在智能体会话里核对。':'可见技能名称和说明共 '+esc(report.chars)+' 字符，'+esc(startup?.comparison||'暂无对比')+'。'+esc(startup?.advice||'实际占用未知。'))+'</span></div>';
  qa('[data-review-finding]').forEach(b=>b.onclick=()=>{
@@ -461,9 +471,18 @@ function renderCheckup(){
   showRequestText('复核建议',f.title,'请使用 $ac-skills-manager 复核以下检测结果：'+f.title+'。涉及 '+f.items.join('、')+'。'+f.advice+' 先提供证据、影响与可选方案，等我确认后再做变更。');
  });
  q('[data-health-time]').textContent='检测于 '+new Date(report.at).toLocaleString('zh-CN',{hour12:false});
- q('[data-coverage-body]').innerHTML='<p>'+esc(report.coverage)+(report.visibilityAt?' 会话清单核对时间 '+esc(new Date(report.visibilityAt).toLocaleString('zh-CN',{hour12:false}))+'。':' 未取得会话清单。')+(report.examples?.length?'已辨认的示例路径（不计为依赖缺失）：'+report.examples.map(esc).join('、')+'。':'')+'</p><p>入口 ' +esc(report.entries)+' 项，已取指纹的引用文件 '+esc(report.hashed)+' 份。'+(report.unresolved?.length?'待辨认的文档路径：'+report.unresolved.map(esc).join('、')+'。':'')+'检查入口可读性、版本差异、同名与相同描述、已记录的重叠或冲突关系、安装范围与文件变更。安全检查覆盖已建基线的文件变化和入口摘要中下载后执行的管道特征，未运行技能或审计全部权限。</p>'+
- (!report.visible?'<p>没有可用于上下文统计的入口。</p>':'<p>启动发现信息参考量 · '+esc(report.visible)+' 个清单可见入口，按磁盘上的名称及说明统计，共 '+esc(report.chars)+' 字符。较长的有 '+report.largest.map(x=>esc(x.name)+'（'+esc(x.chars)+'）').join('、')+'。宿主实际注入量和 Token 占用未知，暂无法判定超额。</p>')+
- '<p>仅当描述重复且能保留触发边界时再精简。跨项目复用可保留全局级，绑定单个项目的技能先核对依赖再考虑项目级。是否迁移取决于实际的跨项目使用情况。</p>';
+ const facts=[
+  ['检查范围',report.coverage],
+  ['会话可见性',report.visibilityAt?'清单核对于 '+new Date(report.visibilityAt).toLocaleString('zh-CN',{hour12:false})+'，其中 '+report.visible+' 项可见。文件存在不代表能直接调用。':'未取得会话清单，暂时无法判断实际可见性。'],
+  ['文件变化','检查 '+report.entries+' 个入口，记录了 '+report.hashed+' 份引用文件的指纹。仅对有历史记录的文件比较变化。'],
+  ['安全与冲突','检查入口摘要中的下载执行命令、同名技能、相同说明和已记录的重叠或冲突。没有运行技能，也未全面审计权限。'],
+  ['启动上下文',report.visible?'可见技能名称及说明共 '+report.chars+' 字符。较长的有 '+report.largest.map(x=>x.name+'（'+x.chars+'）').join('、')+'。实际加载量和 Token 数未知。':'没有可用于估算启动占用的会话数据。'],
+  ['安装范围','跨项目复用的技能可保留全局级。仅在一个项目使用时，先核对依赖再考虑迁移。']
+ ];
+ const notes=[['已排除的示例路径',report.examples],['需要核实的文档路径',report.unresolved]];
+ q('[data-coverage-body]').innerHTML='<ol>'+facts.map(([title,body],index)=>
+  '<li><b>'+title+'</b><span>'+esc(body)+'</span>'+(index===2?notes.filter(([,items])=>items?.length).map(([label,items])=>
+   '<details><summary>'+label+'（'+items.length+'）</summary><ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>').join(''):'')+'</li>').join('')+'</ol>';
 }
 function openInstallationRequest(items){
  const chosen=globalThis.AcManagerLists.batch(items),panel=openRequest(chosen.length>1?'批量安装提示词':'安装提示词',chosen.map(i=>i.name).join('、'));activeRequest={operation:'install'};

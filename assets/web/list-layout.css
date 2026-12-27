@@ -118,23 +118,21 @@
 }
 
 #skill-family .recommendation-group-heading{display:flex;flex-wrap:wrap;gap:8px 12px}
-#skill-family .recommendation-group-heading>[data-install-whole-group]{flex:0 0 auto;margin:0;color:var(--type-all);border-color:currentColor}
+#skill-family .recommendation-group-heading>[data-install-whole-group]{flex:0 0 auto;margin:0}
 #skill-family .recommendation-group-heading>[data-toggle-recommendations]{margin-inline-start:auto}
 
 #skill-family .overview{display:grid;grid-template-columns:45fr 55fr;align-items:start}
 #skill-family .scope-grid,#skill-family .cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px;gap:4px}
-#skill-family .cat-grid{grid-template-columns:1fr 1fr;border-top:1px solid var(--deep-line);padding-top:10px}
+#skill-family .cat-grid{grid-template-columns:1fr 1fr;padding-top:var(--gap-sm)}
 #skill-family .overview button{color:var(--deep-ink);background:transparent;border:none;padding:6px;min-width:0}
 #skill-family .overview button:hover{background:rgba(255,255,255,.12)}
 #skill-family .scope-grid button{display:flex;flex-direction:column-reverse;align-items:center;font-size:12px;padding:4px 0}
 #skill-family .scope-grid b{font:26px Georgia,serif}
 #skill-family .cat-grid button,#skill-family .health-heading,#skill-family .suggestion{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px}
 #skill-family .health-heading span,#skill-family .suggestion button{color:#ffd69c;flex-shrink:0}
-#skill-family [data-evaluation] h3{margin:0;color:var(--deep-ink);font:700 19px/1.5 var(--serif)}
 #skill-family [data-evaluation] details{padding:10px 0;border-bottom:1px solid var(--deep-line);color:var(--deep-ink);overflow-wrap:anywhere}
 #skill-family [data-evaluation] summary,#skill-family .health-scope summary{cursor:pointer}
 #skill-family [data-evaluation] p{font-size:13px;color:var(--deep-muted);margin:7px 0}
-#skill-family [data-evaluation] .suggest-title{margin:16px 0 5px}
 #skill-family .suggestion{margin:6px 0;color:var(--deep-muted);line-height:1.55}
 #skill-family .health-scope,#skill-family .local-path{padding:12px 14px;background:var(--wash);font-size:13px;overflow-wrap:anywhere}
 #skill-family .health-scope p{margin:8px 0}
@@ -160,7 +158,7 @@
 #skill-family .overview .todo-panel [hidden]{display:none!important}
 
 @media(max-width:730px){
- #skill-family .chrome .chrome-actions{display:flex;width:100%;max-width:none;flex-basis:100%;justify-content:flex-start;gap:6px}
+ #skill-family .chrome .chrome-actions{display:flex;width:100%;max-width:none;flex-basis:100%;justify-content:flex-end;gap:6px}
  #skill-family .chrome .chrome-actions button{margin:0;padding:7px 6px;min-width:0;font-size:12px}
  #skill-family .overview .statsline{display:flex;flex-wrap:wrap}
  #skill-family .overview .statsline span[hidden]{display:none}
@@ -172,7 +170,7 @@
 #skill-family [data-evaluation] .suggestion{line-height:1.75}
 
 /* v1.19 • 让状态和操作留在当前视口 */
-#skill-family{--type-advanced:#89543f;--count-accent:#f6bd79}
+#skill-family{--type-advanced:#89543f;--count-accent:var(--accent-warm)}
 #skill-family .overview{grid-template-columns:minmax(0,45fr) minmax(0,55fr);row-gap:20px;padding-block:30px 18px}
 #skill-family .overview .big-number strong{font-size:clamp(84px,8vw,92px);color:var(--count-accent)}
 #skill-family .overview .scope-grid b{font-size:clamp(36px,3.5vw,40px);color:var(--count-accent)}
@@ -184,7 +182,6 @@
 #skill-family .finding b,#skill-family .suggestion b{color:var(--deep-ink)}
 #skill-family .finding small{padding-left:12px;color:var(--deep-muted)}
 #skill-family .finding .affected{font:12px/1.65 var(--sans,sans-serif);color:#f9d8aa}
-#skill-family [data-evaluation] .suggest-title{border-top:1px solid var(--deep-line);padding-top:20px;margin:24px 0 10px}
 #skill-family .suggestion{overflow-wrap:anywhere}
 #skill-family .suggestion.startup{margin-top:12px}
 #skill-family [data-local-status]{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;z-index:90;background:var(--deep);color:var(--deep-ink);box-shadow:0 4px 24px #0003;padding:12px 18px;border-radius:6px}
@@ -196,4 +193,51 @@
 @media(max-width:730px){
  #skill-family .overview{grid-template-columns:minmax(0,1fr)}
  #skill-family .overview .todo-panel{padding-top:18px}
+}
+/* Shared overview hierarchy and paired actions · docs/visual-system.md */
+#skill-family .overview .board-title{
+ display:grid;grid-template-columns:26px auto;grid-template-rows:12px 25px;
+ column-gap:10px;row-gap:3px;align-items:center;justify-content:start;
+ margin:0;color:var(--deep-ink);font:700 var(--heading-size)/25px var(--serif);letter-spacing:1.2px
+}
+#skill-family .board-title svg{grid-row:1/3;align-self:center;width:25px;height:25px;fill:none;stroke:var(--accent-warm);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#skill-family .board-title small{font:600 var(--kicker-size)/12px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--accent-warm)}
+#skill-family .board-title b{font:inherit}
+#skill-family .overview .board-title[data-heading="advice"]{margin:var(--gap-section) 0 var(--gap-md)}
+#skill-family .overview .health-heading{align-items:center}
+#skill-family .overview .finding{margin-top:var(--gap-md)}
+#skill-family .overview .health-scope>summary{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:4px}
+#skill-family .health-scope>summary::-webkit-details-marker{display:none}
+#skill-family .health-scope>summary:after{content:"⌄";color:var(--accent-warm)}
+#skill-family .health-scope[open]>summary:after{content:"⌃"}
+#skill-family .health-scope [data-health-time]{margin-right:auto}
+#skill-family [data-coverage-body] ol{padding:0 0 0 24px;margin:16px 0 2px}
+#skill-family [data-coverage-body] ol>li{padding-left:6px;margin:0 0 var(--gap-md)}
+#skill-family [data-coverage-body] ol>li::marker{font:bold 14px Georgia;color:var(--accent-warm)}
+#skill-family [data-coverage-body] b{display:inline-block;min-width:7.5em;color:var(--deep-ink)}
+#skill-family [data-coverage-body] details{padding:4px 0 0;border:none}
+#skill-family [data-coverage-body] ul{margin:6px 0;padding-left:1.4em}
+#skill-family .chrome-actions{gap:var(--gap-sm)}
+#skill-family .chrome-actions button,#skill-family .recommendation-group-heading>button:is([data-install-whole-group],[data-toggle-recommendations]){
+ min-height:var(--control-height);padding:7px var(--gap-md);font-size:13px;line-height:1.4;
+ border:1px solid var(--control-border);border-radius:var(--control-radius)
+}
+#skill-family .recommendation-group-heading>button:is([data-install-whole-group],[data-toggle-recommendations]){color:var(--ink);background:var(--paper)}
+#skill-family .recommendation-group-heading>button:is([data-install-whole-group],[data-toggle-recommendations]):hover{border-color:var(--ink);background:var(--wash)}
+#skill-family .chrome-actions button:focus-visible,#skill-family .recommendation-group-heading>button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(max-width:730px){
+ #skill-family{--gutter:24px;--gap-section:36px}
+ #skill-family .overview .todo-panel{border-top:0;padding-top:0}
+ #skill-family .overview{row-gap:var(--gap-lg)}
+ #skill-family [data-coverage-body] b{display:block}
+ #skill-family [data-coverage-body] details{padding-left:0}
+}
+@media(max-width:400px){
+ #skill-family{--gutter:17px}
+ #skill-family .recommendation-group-heading>button:is([data-install-whole-group],[data-toggle-recommendations]){font-size:12px;padding-inline:8px}
+}
+
+@media(min-width:731px){
+ #skill-family [data-coverage-body] ol>li{padding-left:calc(7.5em + 6px)}
+ #skill-family [data-coverage-body] b{margin-left:-7.5em}
 }

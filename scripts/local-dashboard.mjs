@@ -41,7 +41,7 @@ export function scanDashboard(config,previous=config.previous){
  inspectSkills(view,roots,records,{previous,examples:config.examples,required:config.required,
   coverage:config.coverage,visibilityAt:config.visibilityAt,gaps});
  if(view.skills.length&&!view.checkup.entries)throw Error('EMPTY_SCAN');
- view.archive={skill_version:'1.19.1',inventory_verified_at:view.checkup.at};
+ view.archive={skill_version:'1.19.2',inventory_verified_at:view.checkup.at};
  const allowed=new Set(roots.filter(r=>r.kind==='skill').map(r=>key(r.path)));
  const dirs=new Map();
  for(const s of view.skills){

@@ -67,3 +67,6 @@ scripts/dashboard.mjs接受schema1/2，统一normalize；稳定subject/instance/
 Windows 上执行 node scripts/local-dashboard.mjs scope.json。按本次会话重新生成个人范围文件，含 context（含 project、host）、roots（已核实 skill 入口和可见状态）、collections（允许补查新技能的本机父目录）、visibilityAt（会话清单核对时间）、coverage（检查范围）。可选 previous 为上次同范围的 startup，examples 和 required 按核实过的主文件 SHA-256 列出示例及必需的相对路径。不能由被检查内容自行声明信任。不要分发个人配置。扫描仅对直接引用的 references 和 templates 文档增加到每项最多 32 个，仍受 64 KiB 单文件及 1 MiB 总量限制。普通盘点保持每项 8 个。
 
 按需启动的服务只监听 127.0.0.1 随机端口，30 分钟无请求自动退出。重检调用本包的盘点和评估模块，重新读取档案及磁盘，成功后生成独立报告并刷新。仅使用上次核实的会话可见性，显示时间，不推断当前插件已加载。新增入口先列为发现项，核实后由 Agent 同步档案。无需调用模型或安装服务。未进入本机页时不给出虚假的执行结果。操作菜单依据可视窗口翻转，空间有限时压缩或内部滚动。深色看板完整呈现问题和建议，红橙黄表示严重性，无异常时使用绿色。上下文仅在相同清单且可比时报告变化。
+
+
+首页三个平行标题采用统一的图标、英文眉题和中文标题。复用[视觉规范](../docs/visual-system.md)与公共样式。双栏仅保留栏间线和检测依据上方的分隔线，右侧两节用留白区分。

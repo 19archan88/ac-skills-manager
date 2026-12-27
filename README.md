@@ -2,7 +2,7 @@
 
 把散落在不同目录里的 Agent 技能放到一张管理页上。查找某个技能的安装位置，查看哪些技能用途相近，或在安装一组新技能前检查依赖和冲突。
 
-[下载 v1.19.1 安装包](https://github.com/19archan88/ac-skills-manager/releases/download/v1.19.1/ac-skills-manager-v1.19.1.zip) · [版本记录](CHANGELOG.md) · [隐私与安全](SECURITY.md) · [MIT](LICENSE)
+[下载 v1.19.2 安装包](https://github.com/19archan88/ac-skills-manager/releases/download/v1.19.2/ac-skills-manager-v1.19.2.zip) · [版本记录](CHANGELOG.md) · [视觉规范](docs/visual-system.md) · [隐私与安全](SECURITY.md) · [MIT](LICENSE)
 
 ![独立启动后，技能小管家与两个演示技能的管理页](docs/dashboard.png)
 
@@ -29,7 +29,7 @@ if ((Test-Path -LiteralPath $target) -or (Test-Path -LiteralPath $legacyTarget))
     Write-Warning '发现同名技能目录，请先核对现有安装和本地修改，勿重复安装。'
 } else {
     New-Item -ItemType Directory -Force -Path $skillsRoot | Out-Null
-    git clone --branch v1.19.1 --depth 1 https://github.com/19archan88/ac-skills-manager.git $target
+    git clone --branch v1.19.2 --depth 1 https://github.com/19archan88/ac-skills-manager.git $target
 }
 ```
 

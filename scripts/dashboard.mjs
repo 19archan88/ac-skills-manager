@@ -90,7 +90,7 @@ async function main(){
   requireValue(opts['state-parent']&&!opts.input,'CHECKUP_REQUIRES_ARCHIVE');
   const {inspectSkills}=await import('./checkup.mjs');
   inspectSkills(input,read(opts.roots),readState(opts['state-parent']).records);
-  input.archive={...input.archive,skill_version:'1.19.1',inventory_verified_at:input.checkup.at};
+  input.archive={...input.archive,skill_version:'1.19.2',inventory_verified_at:input.checkup.at};
  }
  // Exclusive creation avoids silently replacing a previous report or linked target.
  const output=path.resolve(opts.output);requireValue(fs.statSync(path.dirname(output)).isDirectory(),'OUTPUT_PARENT_REQUIRED');
