@@ -213,7 +213,7 @@ function settingsForm(){
 
 qa('[data-show-settings]').forEach(b=>b.onclick=()=>{closeExport();togglePanel('[data-settings-panel]');});qa('[data-close-settings]').forEach(b=>b.onclick=()=>togglePanel('[data-settings-panel]',false));qa('[data-cancel-settings]').forEach(b=>b.onclick=()=>{const cancel=()=>{settingsForm();togglePanel('[data-settings-panel]',false);};if(settingChanges.size+categoryChanges.size)askConfirm('放弃未保存的修改？','只丢弃这次设置草稿，已有规则与分类不变。','放弃修改',cancel);else cancel();});
 qa('[data-top]').forEach(b=>b.onclick=()=>root.scrollIntoView({block:'start',behavior:'smooth'}));
-const archive=payload.archive||{};q('[data-footer-meta]').textContent='v'+(archive.skill_version||'1.19.2')+' · '+(payload.host?.label||'当前Agent')+' · '+payload.counts.skills+'项技能 · 核对 '+dateLabel(archive.inventory_verified_at);settingsForm();
+const archive=payload.archive||{};q('[data-footer-meta]').textContent='v'+(archive.skill_version||'1.19.3')+' · '+(payload.host?.label||'当前Agent')+' · '+payload.counts.skills+'项技能 · 核对 '+dateLabel(archive.inventory_verified_at);settingsForm();
 
 let viewBusy=false,exportUrls=[];
 function closeExport(){q('[data-export-popover]').hidden=true;q('[data-show-export]').setAttribute('aria-expanded','false');}
@@ -414,14 +414,10 @@ function suggestedScope(item){
  if(item.install_scope)return item.install_scope;
  return '按需选择';
 }
-const dashboardTitles={
- overview:['技能概况','Overview','<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'],
- status:['状态评估','Status','<path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M6 12h3l2-4 2 8 2-4h3"/>'],
- advice:['管理建议','Advice','<path d="M9 17c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9Z M9 20h6 M11 23h2 M12 16v-5l-2-2m2 2 2-2"/>']
-};
+const dashboardTitles={overview:['技能概况','Overview'],status:['状态评估','Status'],advice:['管理建议','Advice']};
 function dashboardTitle(key){
- const [title,en,shape]=dashboardTitles[key];
- return '<h3 class="board-title" data-heading="'+key+'"><svg aria-hidden="true" viewBox="0 0 24 24">'+shape+'</svg><small aria-hidden="true">'+en+'</small><b>'+title+'</b></h3>';
+ const [title,en]=dashboardTitles[key];
+ return '<h3 class="board-title" data-heading="'+key+'"><small aria-hidden="true">'+en+'</small><b>'+title+'</b></h3>';
 }
 function renderCheckup(){
  q('[data-overview-title]').innerHTML=dashboardTitle('overview');

@@ -190,9 +190,9 @@
       "name": "ac-skills-manager",
       "repository": "19archan88/ac-skills-manager",
       "path": ".",
-      "ref": "v1.19.2",
+      "ref": "v1.19.3",
       "url": "https://github.com/19archan88/ac-skills-manager",
-      "install_command": "从 https://github.com/19archan88/ac-skills-manager 的 v1.19.2 标签安装仓库根目录技能 ac-skills-manager，已有同源版本时先核对并复用。",
+      "install_command": "从 https://github.com/19archan88/ac-skills-manager 的 v1.19.3 标签安装仓库根目录技能 ac-skills-manager，已有同源版本时先核对并复用。",
       "groups": [
         "meta"
       ],
